@@ -16,149 +16,182 @@
   </header>
 
   <main class="layout">
-    <section class="panel">
-      <h2>Android device và CDP</h2>
-      <div class="grid two">
-        <label>
-          Device
-          <select id="deviceSelect"></select>
-        </label>
-        <label>
-          CDP port
-          <input id="cdpPort" type="number" min="1" max="65535" value="9222">
-        </label>
-      </div>
-      <div class="actions">
-        <button id="forwardBtn" type="button">ADB forward</button>
-        <button id="listBtn" type="button">List cookies</button>
-      </div>
-      <p class="hint">Mở Chrome Android và tab domain cần thao tác trước khi list/import/export.</p>
-    </section>
+    <nav class="tabs" role="tablist" aria-label="Cookie editor sections">
+      <button id="tab-connect" class="tab-button active" type="button" role="tab" aria-selected="true" aria-controls="panel-connect" data-tab-target="connect">Connect</button>
+      <button id="tab-cookies" class="tab-button" type="button" role="tab" aria-selected="false" aria-controls="panel-cookies" data-tab-target="cookies">Cookies</button>
+      <button id="tab-import-export" class="tab-button" type="button" role="tab" aria-selected="false" aria-controls="panel-import-export" data-tab-target="import-export">Import / Export</button>
+      <button id="tab-add-cookie" class="tab-button" type="button" role="tab" aria-selected="false" aria-controls="panel-add-cookie" data-tab-target="add-cookie">Add Cookie</button>
+    </nav>
 
-    <section class="panel">
-      <h2>Kết nối và domain</h2>
-      <div class="grid four">
-        <label>
-          Host
-          <input id="cdpHost" value="127.0.0.1">
-        </label>
-        <label>
-          Domain
-          <input id="domainInput" value="x.com">
-        </label>
-        <label>
-          URL
-          <input id="urlInput" value="https://x.com/">
-        </label>
-        <label>
-          Path
-          <input id="pathInput" value="/">
-        </label>
-      </div>
-      <label class="inline-check">
-        <input id="allDomainsInput" type="checkbox">
-        Include all domains
-      </label>
-      <label class="inline-check">
-        <input id="showValuesInput" type="checkbox">
-        Show cookie values
-      </label>
-    </section>
-
-    <section class="panel wide">
-      <div class="section-head">
-        <h2>Cookies</h2>
-        <div class="actions compact">
-          <button id="exportJsonBtn" type="button">Export JSON</button>
-          <button id="exportHeaderBtn" type="button">Export Header</button>
-          <button id="exportNetscapeBtn" type="button">Export Netscape</button>
-          <button id="deleteSelectedBtn" class="danger" type="button">Delete selected</button>
-          <button id="deleteAllBtn" class="danger" type="button">Delete all</button>
+    <section id="panel-connect" class="tab-panel active" role="tabpanel" aria-labelledby="tab-connect" data-tab-panel="connect">
+      <section class="panel">
+        <div class="section-copy">
+          <h2>Connect</h2>
+          <p>Chọn Android device, mở cổng CDP, rồi khai báo domain cần thao tác.</p>
         </div>
-      </div>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th></th>
-              <th>Name</th>
-              <th>Value</th>
-              <th>Domain</th>
-              <th>Path</th>
-              <th>Secure</th>
-              <th>HttpOnly</th>
-              <th>SameSite</th>
-              <th>Expires</th>
-            </tr>
-          </thead>
-          <tbody id="cookiesBody"></tbody>
-        </table>
-      </div>
-      <div id="cookieCount" class="hint">Chưa load cookie.</div>
+
+        <div class="panel-block">
+          <h3>Android device và CDP</h3>
+          <div class="grid two">
+            <label>
+              Device
+              <select id="deviceSelect"></select>
+            </label>
+            <label>
+              CDP port
+              <input id="cdpPort" type="number" min="1" max="65535" value="9222">
+            </label>
+          </div>
+          <div class="actions">
+            <button id="forwardBtn" type="button">ADB forward</button>
+            <button id="listBtn" type="button">List cookies</button>
+          </div>
+          <p class="hint">Mở Chrome Android và tab domain cần thao tác trước khi list/import/export.</p>
+        </div>
+
+        <div class="panel-block">
+          <h3>Kết nối và domain</h3>
+          <div class="grid four">
+            <label>
+              Host
+              <input id="cdpHost" value="127.0.0.1">
+            </label>
+            <label>
+              Domain
+              <input id="domainInput" value="x.com">
+            </label>
+            <label>
+              URL
+              <input id="urlInput" value="https://x.com/">
+            </label>
+            <label>
+              Path
+              <input id="pathInput" value="/">
+            </label>
+          </div>
+          <div class="checks">
+            <label class="inline-check">
+              <input id="allDomainsInput" type="checkbox">
+              Include all domains
+            </label>
+            <label class="inline-check">
+              <input id="showValuesInput" type="checkbox">
+              Show cookie values
+            </label>
+          </div>
+        </div>
+      </section>
     </section>
 
-    <section class="panel">
-      <h2>Import / Export</h2>
-      <div class="grid two">
-        <label>
-          Format
-          <select id="formatSelect">
-            <option value="auto">Auto import</option>
-            <option value="json">JSON</option>
-            <option value="header">Header String</option>
-            <option value="netscape">Netscape</option>
-          </select>
-        </label>
-        <label>
-          File import
-          <input id="importFileInput" type="file" accept=".txt,.json,.cookies,*/*">
-        </label>
-      </div>
-      <textarea id="cookieText" spellcheck="false" placeholder="Dán JSON, Header String hoặc Netscape cookie tại đây."></textarea>
-      <div class="actions">
-        <button id="previewImportBtn" type="button">Preview import</button>
-        <button id="importBtn" type="button">Import</button>
-        <button id="downloadExportBtn" type="button">Download textarea</button>
-      </div>
+    <section id="panel-cookies" class="tab-panel" role="tabpanel" aria-labelledby="tab-cookies" data-tab-panel="cookies" hidden>
+      <section class="panel wide">
+        <div class="section-head">
+          <div class="section-copy">
+            <h2>Cookies</h2>
+            <p>Xem, chọn, export hoặc xóa cookie trong domain hiện tại.</p>
+          </div>
+          <div class="actions compact">
+            <button id="exportJsonBtn" type="button">Export JSON</button>
+            <button id="exportHeaderBtn" type="button">Export Header</button>
+            <button id="exportNetscapeBtn" type="button">Export Netscape</button>
+            <button id="deleteSelectedBtn" class="danger" type="button">Delete selected</button>
+            <button id="deleteAllBtn" class="danger" type="button">Delete all</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th></th>
+                <th>Name</th>
+                <th>Value</th>
+                <th>Domain</th>
+                <th>Path</th>
+                <th>Secure</th>
+                <th>HttpOnly</th>
+                <th>SameSite</th>
+                <th>Expires</th>
+              </tr>
+            </thead>
+            <tbody id="cookiesBody"></tbody>
+          </table>
+        </div>
+        <div id="cookieCount" class="hint">Chưa load cookie.</div>
+      </section>
     </section>
 
-    <section class="panel">
-      <h2>Add cookie</h2>
-      <div class="grid two">
-        <label>
-          Name
-          <input id="addName" autocomplete="off">
-        </label>
-        <label>
-          Value
-          <input id="addValue" autocomplete="off">
-        </label>
-        <label>
-          Path
-          <input id="addPath" value="/">
-        </label>
-        <label>
-          SameSite
-          <select id="addSameSite">
-            <option value="None">None</option>
-            <option value="Lax">Lax</option>
-            <option value="Strict">Strict</option>
-          </select>
-        </label>
-        <label>
-          Expires Unix seconds hoặc ngày
-          <input id="addExpires" placeholder="Bỏ trống nếu session">
-        </label>
-      </div>
-      <div class="checks">
-        <label class="inline-check"><input id="addSecure" type="checkbox" checked> Secure</label>
-        <label class="inline-check"><input id="addHttpOnly" type="checkbox"> HttpOnly</label>
-        <label class="inline-check"><input id="addSession" type="checkbox" checked> Session</label>
-        <label class="inline-check"><input id="addHostOnly" type="checkbox"> Host-only</label>
-      </div>
-      <div class="actions">
-        <button id="addCookieBtn" type="button">Add cookie</button>
-      </div>
+    <section id="panel-import-export" class="tab-panel" role="tabpanel" aria-labelledby="tab-import-export" data-tab-panel="import-export" hidden>
+      <section class="panel">
+        <div class="section-copy">
+          <h2>Import / Export</h2>
+          <p>Dán cookie, import từ file, preview trước khi ghi, hoặc tải nội dung export.</p>
+        </div>
+        <div class="grid two">
+          <label>
+            Format
+            <select id="formatSelect">
+              <option value="auto">Auto import</option>
+              <option value="json">JSON</option>
+              <option value="header">Header String</option>
+              <option value="netscape">Netscape</option>
+            </select>
+          </label>
+          <label>
+            File import
+            <input id="importFileInput" type="file" accept=".txt,.json,.cookies,*/*">
+          </label>
+        </div>
+        <textarea id="cookieText" spellcheck="false" placeholder="Dán JSON, Header String hoặc Netscape cookie tại đây."></textarea>
+        <div class="actions">
+          <button id="previewImportBtn" type="button">Preview import</button>
+          <button id="importBtn" type="button">Import</button>
+          <button id="downloadExportBtn" type="button">Download textarea</button>
+        </div>
+      </section>
+    </section>
+
+    <section id="panel-add-cookie" class="tab-panel" role="tabpanel" aria-labelledby="tab-add-cookie" data-tab-panel="add-cookie" hidden>
+      <section class="panel">
+        <div class="section-copy">
+          <h2>Add cookie</h2>
+          <p>Thêm một cookie mới vào domain và path đang cấu hình ở tab Connect.</p>
+        </div>
+        <div class="grid two">
+          <label>
+            Name
+            <input id="addName" autocomplete="off">
+          </label>
+          <label>
+            Value
+            <input id="addValue" autocomplete="off">
+          </label>
+          <label>
+            Path
+            <input id="addPath" value="/">
+          </label>
+          <label>
+            SameSite
+            <select id="addSameSite">
+              <option value="None">None</option>
+              <option value="Lax">Lax</option>
+              <option value="Strict">Strict</option>
+            </select>
+          </label>
+          <label>
+            Expires Unix seconds hoặc ngày
+            <input id="addExpires" placeholder="Bỏ trống nếu session">
+          </label>
+        </div>
+        <div class="checks">
+          <label class="inline-check"><input id="addSecure" type="checkbox" checked> Secure</label>
+          <label class="inline-check"><input id="addHttpOnly" type="checkbox"> HttpOnly</label>
+          <label class="inline-check"><input id="addSession" type="checkbox" checked> Session</label>
+          <label class="inline-check"><input id="addHostOnly" type="checkbox"> Host-only</label>
+        </div>
+        <div class="actions">
+          <button id="addCookieBtn" type="button">Add cookie</button>
+        </div>
+      </section>
     </section>
   </main>
 

@@ -42,6 +42,26 @@ const els = {
   urlInput: document.getElementById("urlInput"),
 };
 
+const tabButtons = Array.from(document.querySelectorAll("[data-tab-target]"));
+const tabPanels = Array.from(document.querySelectorAll("[data-tab-panel]"));
+
+function setActiveTab(tabName) {
+  const activePanel = tabPanels.find(panel => panel.dataset.tabPanel === tabName);
+  if (!activePanel) return;
+
+  for (const button of tabButtons) {
+    const active = button.dataset.tabTarget === tabName;
+    button.classList.toggle("active", active);
+    button.setAttribute("aria-selected", String(active));
+  }
+
+  for (const panel of tabPanels) {
+    const active = panel.dataset.tabPanel === tabName;
+    panel.classList.toggle("active", active);
+    panel.hidden = !active;
+  }
+}
+
 function setStatus(message, type = "") {
   els.statusText.textContent = message;
   els.statusText.parentElement.className = `statusbar ${type}`.trim();
@@ -190,6 +210,7 @@ async function listCookies() {
   state.selectedKey = null;
   renderCookies();
   setStatus(`Đã load ${data.count} cookie.`, "good");
+  setActiveTab("cookies");
 }
 
 async function exportCookies(format) {
@@ -205,6 +226,7 @@ async function exportCookies(format) {
   els.cookieText.value = data.text;
   els.formatSelect.value = format;
   setStatus(`Đã export ${data.count} cookie dạng ${format}.`, "good");
+  setActiveTab("import-export");
 }
 
 async function importCookies(dryRun) {
@@ -225,6 +247,7 @@ async function importCookies(dryRun) {
 
   if (dryRun) {
     setStatus(`Preview OK: parse được ${data.parsed} cookie.`, "good");
+    setActiveTab("import-export");
     return;
   }
 
@@ -323,6 +346,12 @@ function bind(element, event, handler) {
     }
   });
 }
+
+for (const button of tabButtons) {
+  button.addEventListener("click", () => setActiveTab(button.dataset.tabTarget));
+}
+
+setActiveTab("connect");
 
 bind(els.refreshDevicesBtn, "click", loadDevices);
 bind(els.forwardBtn, "click", forwardDevice);
