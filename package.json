@@ -1,0 +1,23 @@
+{
+  "name": "cookie-editor",
+  "version": "1.0.0",
+  "description": "GUI và CLI local để quản lý cookie qua Chrome DevTools Protocol.",
+  "main": "import-cookie-header-android.js",
+  "scripts": {
+    "start": "node server.js",
+    "gui": "node server.js",
+    "cli": "node import-cookie-header-android.js",
+    "check": "node --check import-cookie-header-android.js && node --check lib/cookie-formats.js && node --check lib/cdp-client.js && node --check lib/adb.js && node --check lib/cli-commands.js && node --check server.js && node --check public/app.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "keywords": [
+    "cookies",
+    "cdp",
+    "android",
+    "adb"
+  ],
+  "author": "",
+  "license": "GPL-3.0-only"
+}

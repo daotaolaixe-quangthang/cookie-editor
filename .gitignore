@@ -1,0 +1,40 @@
+/.idea/*
+manifest.json
+build/*
+dist/*
+node_modules
+
+# Local cookie exports/imports
+cookies.txt
+cookies*.txt
+cookies*.json
+*.cookies
+*.cookie
+*.netscape
+
+## User settings
+xcuserdata/
+
+## Xcode 8 and earlier
+*.xcscmblueprint
+*.xccheckout
+
+## VisualStudioCode ###
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+!.vscode/*.code-snippets
+
+# Local History for Visual Studio Code
+.history/
+
+# Built Visual Studio Code Extensions
+*.vsix
+
+### VisualStudioCode Patch ###
+# Ignore all local history of files
+.history
+.ionide
+.DS_Store
